@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bromley — London's Garden Borough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #2D5016;
+    --green-mid: #4A7C2F;
+    --green-light: #8CB87A;
+    --green-pale: #EDF4E8;
+    --gold: #C9943A;
+    --gold-light: #F5E6C8;
+    --cream: #FAF8F3;
+    --charcoal: #1C1C1A;
+    --mid: #4A4A46;
+    --muted: #8A8A84;
+    --white: #FFFFFF;
+    --border: rgba(45, 80, 22, 0.12);
+    --radius: 4px;
+    --radius-lg: 10px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--green);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 0;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.82);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0 1rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.1); }
+
+  /* HERO */
+  .hero {
+    background: var(--green);
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 5rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('https://images.unsplash.com/photo-1543373072-69a9e92e3e27?w=1400&q=80') center/cover no-repeat;
+    opacity: 0.22;
+    pointer-events: none;
+  }
+  .hero-content { position: relative; max-width: 780px; }
+  .hero-eyebrow {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--white);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.08;
+    margin-bottom: 1.2rem;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--green-light);
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.78);
+    font-size: 1.1rem;
+    font-weight: 300;
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.65;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .hero-stat span {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.65);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--charcoal);
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+    letter-spacing: -0.01em;
+  }
+  .section-intro {
+    color: var(--mid);
+    font-size: 1.05rem;
+    max-width: 620px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(45,80,22,0.1);
+  }
+  .card-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--green-pale);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 0.5rem;
+  }
+  .card p {
+    color: var(--mid);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--green-mid);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 1rem;
+    letter-spacing: 0.03em;
+  }
+  .card-link:hover { color: var(--green); text-decoration: underline; }
+
+  /* GRIDS */
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+
+  /* ABOUT STRIP */
+  .about { background: var(--green); }
+  .about .section-label { color: var(--green-light); }
+  .about .section-title { color: var(--white); }
+  .about .section-intro { color: rgba(255,255,255,0.75); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  @media (max-width: 700px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-feature {
+    border-left: 3px solid var(--gold);
+    padding-left: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  .about-feature h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+  .about-feature p { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+  .about-img-block {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+  }
+  .about-img-block h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .tip-item:last-child { border-bottom: none; }
+  .tip-num {
+    width: 26px;
+    height: 26px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--white);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .tip-item p { color: rgba(255,255,255,0.75); font-size: 0.88rem; line-height: 1.6; }
+  .tip-item strong { color: var(--white); }
+
+  /* SCHOOLS */
+  .schools { background: var(--cream); }
+  .school-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .school-header {
+    background: var(--green-pale);
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .school-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--charcoal);
+    font-weight: 700;
+  }
+  .badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 30px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .badge-green { background: var(--green-pale); color: var(--green); border: 1px solid rgba(45,80,22,0.2); }
+  .badge-gold { background: var(--gold-light); color: #7A5B1A; border: 1px solid rgba(201,148,58,0.25); }
+  .badge-blue { background: #EAF1FB; color: #1A5090; border: 1px solid rgba(26,80,144,0.2); }
+  .school-body { padding: 1.25rem 1.5rem; }
+  .school-body p { color: var(--mid); font-size: 0.88rem; margin-bottom: 0.75rem; line-height: 1.6; }
+  .school-meta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+  .school-meta span {
+    font-size: 0.78rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* SPORTS */
+  .sports { background: var(--charcoal); }
+  .sports .section-label { color: var(--green-light); }
+  .sports .section-title { color: var(--white); }
+  .sports .section-intro { color: rgba(255,255,255,0.65); }
+  .sport-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    transition: background 0.2s;
+  }
+  .sport-card:hover { background: rgba(255,255,255,0.1); }
+  .sport-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+  }
+  .sport-card p { color: rgba(255,255,255,0.62); font-size: 0.87rem; line-height: 1.6; }
+  .sport-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  /* TRAVEL */
+  .travel { background: var(--cream); }
+  .transport-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .transport-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    text-align: center;
+  }
+  .transport-card .t-icon { font-size: 2rem; margin-bottom: 0.6rem; display: block; }
+  .transport-card h4 {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--charcoal);
+    margin-bottom: 0.4rem;
+  }
+  .transport-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+  .transport-card .t-time {
+    font-size: 1.3rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--green);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  /* TOURISM */
+  .tourism { background: var(--green-pale); }
+  .attraction {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    position: relative;
+  }
+  .attraction-num {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--green-pale);
+    line-height: 1;
+  }
+  .attraction h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--charcoal);
+    margin-bottom: 0.5rem;
+    padding-right: 2.5rem;
+  }
+  .attraction p { color: var(--mid); font-size: 0.87rem; line-height: 1.6; }
+
+  /* REAL ESTATE */
+  .realestate { background: var(--white); }
+  .price-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    margin-top: 2rem;
+  }
+  .price-table th {
+    background: var(--green);
+    color: var(--white);
+    padding: 0.85rem 1.25rem;
+    text-align: left;
+    font-weight: 500;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+  .price-table td {
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--mid);
+  }
+  .price-table tr:last-child td { border-bottom: none; }
+  .price-table tr:hover td { background: var(--cream); }
+  .price-table .price { font-weight: 600; color: var(--charcoal); }
+  .price-table .trend-up { color: var(--green-mid); font-size: 0.82rem; font-weight: 600; }
+
+  .estate-tips {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .estate-tip {
+    background: var(--cream);
+    border-left: 4px solid var(--green-mid);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 1.25rem 1.5rem;
+  }
+  .estate-tip h4 { font-weight: 600; color: var(--charcoal); font-size: 0.92rem; margin-bottom: 0.4rem; }
+  .estate-tip p { font-size: 0.84rem; color: var(--mid); line-height: 1.55; }
+
+  /* LINKS SECTION */
+  .links-section { background: var(--gold-light); border-top: 1px solid rgba(201,148,58,0.2); }
+  .links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  .link-group h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--charcoal);
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--gold);
+    display: inline-block;
+  }
+  .link-list { list-style: none; }
+  .link-list li { margin-bottom: 0.45rem; }
+  .link-list a {
+    color: var(--green);
+    text-decoration: none;
+    font-size: 0.87rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+  .link-list a:hover { color: var(--green-mid); text-decoration: underline; }
+  .link-list a::before {
+    content: '→';
+    font-size: 0.75rem;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--green);
+    color: rgba(255,255,255,0.65);
+    text-align: center;
+    padding: 2.5rem 2rem;
+    font-size: 0.82rem;
+    line-height: 1.7;
+  }
+  footer strong { color: var(--white); }
+  footer a { color: var(--green-light); text-decoration: none; }
+
+  /* DIVIDER */
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin: 1rem 0 2rem;
+    border-radius: 2px;
+  }
+
+  /* CALLOUT BOX */
+  .callout {
+    background: var(--green-pale);
+    border: 1px solid rgba(45,80,22,0.2);
+    border-left: 4px solid var(--green-mid);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    padding: 1.25rem 1.5rem;
+    margin: 2rem 0;
+    font-size: 0.9rem;
+    color: var(--mid);
+  }
+  .callout strong { color: var(--green); }
+
+  /* CTA button */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 10px 22px;
+    border-radius: var(--radius);
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.03em;
+  }
+  .btn:hover { background: #A87B28; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.5);
+    color: var(--white);
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.12); transform: translateY(-1px); }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    section { padding: 3.5rem 1.25rem; }
+    .hero { padding: 4rem 1.25rem 3rem; }
+    .hero-stats { gap: 2rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="javascript:void(0)" onclick="scrollToSection('hero')" class="nav-logo">Bromley</a>
+  <ul class="nav-links">
+    <li><a href="javascript:void(0)" onclick="scrollToSection('about')">About</a></li>
+    <li><a href="javascript:void(0)" onclick="scrollToSection('schools')">Schools</a></li>
+    <li><a href="javascript:void(0)" onclick="scrollToSection('sports')">Sports</a></li>
+    <li><a href="javascript:void(0)" onclick="scrollToSection('travel')">Travel</a></li>
+    <li><a href="javascript:void(0)" onclick="scrollToSection('tourism')">Tourism</a></li>
+    <li><a href="javascript:void(0)" onclick="scrollToSection('property')">Property</a></li>
+    <li><a href="javascript:void(0)" onclick="scrollToSection('links')">Resources</a></li>
+  </ul>
+</nav>
+<script>
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+</script>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <span class="hero-eyebrow">London Borough of Bromley</span>
+    <h1>London's <em>Garden Borough</em></h1>
+    <p class="hero-sub">Where leafy countryside meets city convenience — Bromley offers outstanding schools, vibrant sport, rich history, and some of London's most desirable homes.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="javascript:void(0)" onclick="scrollToSection('about')" class="btn">Explore Bromley</a>
+      <a href="javascript:void(0)" onclick="scrollToSection('property')" class="btn btn-outline">Property Prices</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>59k</strong><span>acres of open space</span></div>
+      <div class="hero-stat"><strong>24</strong><span>minute train to London Bridge</span></div>
+      <div class="hero-stat"><strong>Top 5%</strong><span>schools nationally</span></div>
+      <div class="hero-stat"><strong>330k+</strong><span>residents</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <span class="section-label">About Bromley</span>
+        <h2 class="section-title" style="color:var(--white);">The best of both worlds</h2>
+        <div class="divider"></div>
+        <p style="color:rgba(255,255,255,0.7);font-size:1rem;line-height:1.75;margin-bottom:2rem;">
+          Bromley is the largest London borough by area and one of the most desirable places to live in Greater London. 
+          Stretching from Crystal Palace in the north to the Kent countryside in the south, it blends suburban charm with genuine 
+          green space, world-class schools, and outstanding transport links into central London.
+        </p>
+        <p style="color:rgba(255,255,255,0.7);font-size:1rem;line-height:1.75;margin-bottom:2rem;">
+          Home to the birthplace of Charles Darwin in Downe, the childhood neighbourhood of David Bowie in Brixton-adjacent Bromley, 
+          and the stunning Churchill Theatre, Bromley carries both cultural weight and everyday livability in equal measure.
+        </p>
+
+        <div class="about-feature">
+          <h4>Birthplace of Charles Darwin</h4>
+          <p>Darwin lived at Down House for 40 years — now a UNESCO World Heritage Site open to visitors.</p>
+        </div>
+        <div class="about-feature">
+          <h4>Largest London borough by area</h4>
+          <p>Over 59 square miles, with 40% designated as Metropolitan Green Belt.</p>
+        </div>
+        <div class="about-feature">
+          <h4>Consistent Ofsted excellence</h4>
+          <p>Over 80% of Bromley schools rated Good or Outstanding by Ofsted.</p>
+        </div>
+      </div>
+
+      <div class="about-img-block">
+        <h3>💡 Insider tips for newcomers</h3>
+        <div class="tip-item">
+          <div class="tip-num">1</div>
+          <p><strong>Use Bromley South, not North</strong> — Bromley South gets the faster Thameslink and Southeastern services to London Bridge and St Pancras.</p>
+        </div>
+        <div class="tip-item">
+          <div class="tip-num">2</div>
+          <p><strong>Register for schools early</strong> — popular primaries and grammars like Newstead Wood fill fast. Start the process 18 months before your child's intake year.</p>
+        </div>
+        <div class="tip-item">
+          <div class="tip-num">3</div>
+          <p><strong>Explore the North Downs Way</strong> — 153 miles of National Trail, with a gorgeous entry point from Knockholt, just minutes from central Bromley.</p>
+        </div>
+        <div class="tip-item">
+          <div class="tip-num">4</div>
+          <p><strong>Bromley Market on Thursdays</strong> — the town centre market is a local favourite for fresh produce, crafts and street food.</p>
+        </div>
+        <div class="tip-item">
+          <div class="tip-num">5</div>
+          <p><strong>Orpington for value</strong> — if budget is a concern, Orpington offers excellent value, great schools and direct trains to London Victoria in 28 minutes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHOOLS -->
+<section class="schools" id="schools">
+  <div class="section-inner">
+    <span class="section-label">Education</span>
+    <h2 class="section-title">Exceptional schools across every stage</h2>
+    <div class="divider"></div>
+    <p class="section-intro">Bromley has one of the strongest school landscapes in Greater London, including selective grammar schools, high-performing independents, and consistently Outstanding state primaries.</p>
+
+    <div class="callout">
+      <strong>Grammar school advice:</strong> Bromley is one of very few London boroughs with selective grammar schools. The 11+ test for entry is held each September — preparation usually starts a year ahead. Consider tutoring from Year 4 for competitive entry to Newstead Wood or St Olave's.
+    </div>
+
+    <div class="grid-3">
+      <div class="school-card">
+        <div class="school-header">
+          <h3>Newstead Wood School</h3>
+          <span class="badge badge-green">Grammar</span>
+        </div>
+        <div class="school-body">
+          <p>One of the top-ranked girls' grammar schools in England, consistently achieving outstanding A-Level and GCSE results. Highly competitive 11+ entry — over 1,200 applicants for 120 places annually.</p>
+          <div class="school-meta">
+            <span>🎓 Girls Grammar</span>
+            <span>⭐ Ofsted: Outstanding</span>
+          </div>
+          <a class="card-link" href="https://newsteadwood.co.uk" target="_blank" rel="noopener">Visit school website →</a>
+        </div>
+      </div>
+
+      <div class="school-card">
+        <div class="school-header">
+          <h3>St Olave's Grammar School</h3>
+          <span class="badge badge-green">Grammar</span>
+        </div>
+        <div class="school-body">
+          <p>One of the UK's highest-performing boys' grammar schools, with exceptional Oxbridge entry rates. Located in Orpington, drawing top students from across South East London and Kent.</p>
+          <div class="school-meta">
+            <span>🎓 Boys Grammar</span>
+            <span>⭐ Ofsted: Outstanding</span>
+          </div>
+          <a class="card-link" href="https://www.saintolaves.net" target="_blank" rel="noopener">Visit school website →</a>
+        </div>
+      </div>
+
+      <div class="school-card">
+        <div class="school-header">
+          <h3>Bromley High School (GDST)</h3>
+          <span class="badge badge-gold">Independent</span>
+        </div>
+        <div class="school-body">
+          <p>A leading independent girls' school offering exceptional pastoral care and academic ambition. Part of the Girls' Day School Trust with outstanding university destination records including Oxbridge and Russell Group.</p>
+          <div class="school-meta">
+            <span>🏫 Ages 4–18</span>
+            <span>💼 Independent</span>
+          </div>
+          <a class="card-link" href="https://www.bromleyhigh.gdst.net" target="_blank" rel="noopener">Visit school website →</a>
+        </div>
+      </div>
+
+      <div class="school-card">
+        <div class="school-header">
+          <h3>Ravens Wood School</h3>
+          <span class="badge badge-blue">Academy</span>
+        </div>
+        <div class="school-body">
+          <p>A well-regarded boys' academy in Bromley town, known for strong Progress 8 scores and a rich extracurricular programme covering sport, arts, and technology. Serves a broad catchment.</p>
+          <div class="school-meta">
+            <span>🎓 Boys Academy</span>
+            <span>⭐ Ofsted: Good</span>
+          </div>
+          <a class="card-link" href="https://www.ravenswood.bromley.sch.uk" target="_blank" rel="noopener">Visit school website →</a>
+        </div>
+      </div>
+
+      <div class="school-card">
+        <div class="school-header">
+          <h3>Langley Park Schools</h3>
+          <span class="badge badge-blue">Academy</span>
+        </div>
+        <div class="school-body">
+          <p>Langley Park Boys' and Girls' schools sit side by side in Beckenham and are among Bromley's most popular comprehensives. Both maintain strong Ofsted ratings and excellent A-Level provision.</p>
+          <div class="school-meta">
+            <span>🎓 Co-educational (separate)</span>
+            <span>⭐ Ofsted: Good+</span>
+          </div>
+          <a class="card-link" href="https://langleyparkschool.org.uk" target="_blank" rel="noopener">Visit school website →</a>
+        </div>
+      </div>
+
+      <div class="school-card">
+        <div class="school-header">
+          <h3>Bickley Park School</h3>
+          <span class="badge badge-gold">Prep School</span>
+        </div>
+        <div class="school-body">
+          <p>A well-established independent prep school in the heart of Bromley, preparing pupils for entrance to leading senior independents and grammar schools. Known for rigorous academics and sport.</p>
+          <div class="school-meta">
+            <span>🏫 Ages 2–13</span>
+            <span>💼 Independent</span>
+          </div>
+          <a class="card-link" href="https://www.bickleyparkschool.co.uk" target="_blank" rel="noopener">Visit school website →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:2.5rem;">
+      <strong>Useful resource:</strong> Check the latest Ofsted reports and school admissions criteria at <a href="https://www.bromley.gov.uk/schools-admissions" target="_blank" rel="noopener" style="color:var(--green);">Bromley Council Schools Admissions</a> — updated annually each autumn.
+    </div>
+  </div>
+</section>
+
+<!-- SPORTS -->
+<section class="sports" id="sports">
+  <div class="section-inner">
+    <span class="section-label">Sport & Leisure</span>
+    <h2 class="section-title">An active borough</h2>
+    <div class="divider"></div>
+    <p class="section-intro">From elite athletics and county cricket to sailing on a private lake, Bromley punches well above its weight as a sporting borough.</p>
+
+    <div class="grid-3">
+      <div class="sport-card">
+        <span class="sport-icon">🏃</span>
+        <h3>Crystal Palace National Sports Centre</h3>
+        <p>On the Bromley/Croydon border, this is one of the UK's most important athletics venues — home to international sprinting, swimming, and multi-sport training. The NSC has produced Olympic medallists and is open for public use.</p>
+        <a class="card-link" href="https://www.better.org.uk/leisure-centre/london/bromley/crystal-palace-nsc" target="_blank" rel="noopener" style="color:var(--green-light);">Facilities & booking →</a>
+      </div>
+
+      <div class="sport-card">
+        <span class="sport-icon">⚽</span>
+        <h3>Bromley FC</h3>
+        <p>Founded in 1892, Bromley FC now plays in the National League after a remarkable rise through non-league football. Home games at Hayes Lane are a brilliant matchday experience — affordable, friendly, and accessible by train.</p>
+        <a class="card-link" href="https://www.bromleyfc.tv" target="_blank" rel="noopener" style="color:var(--green-light);">Bromley FC website →</a>
+      </div>
+
+      <div class="sport-card">
+        <span class="sport-icon">🏏</span>
+        <h3>Beckenham Cricket Club</h3>
+        <p>One of the oldest and most respected cricket clubs in Kent, set in the beautiful grounds of Beckenham Place Park. The club runs multiple XI's across adults and juniors, with an active colts programme.</p>
+        <a class="card-link" href="https://www.beckenhamcc.co.uk" target="_blank" rel="noopener" style="color:var(--green-light);">Club website →</a>
+      </div>
+
+      <div class="sport-card">
+        <span class="sport-icon">⛳</span>
+        <h3>Golf — Multiple Courses</h3>
+        <p>Bromley boasts several excellent golf courses including Sundridge Park Golf Club, Bromley Golf Centre, and the public-access Beckenham Place Park Golf Course — one of London's most scenic urban courses.</p>
+        <a class="card-link" href="https://beckenhamplace.co.uk/golf" target="_blank" rel="noopener" style="color:var(--green-light);">Beckenham Place Golf →</a>
+      </div>
+
+      <div class="sport-card">
+        <span class="sport-icon">🏊</span>
+        <h3>Bromley Swimming Club</h3>
+        <p>One of the UK's most successful swimming clubs, Bromley SC has produced multiple Olympians and national champions. With junior and senior squads training across Crystal Palace NSC and local pools, it's a serious pathway club.</p>
+        <a class="card-link" href="https://www.bromleyswimmingclub.co.uk" target="_blank" rel="noopener" style="color:var(--green-light);">Club website →</a>
+      </div>
+
+      <div class="sport-card">
+        <span class="sport-icon">🚴</span>
+        <h3>Cycling & Parkrun</h3>
+        <p>Bromley has a thriving outdoor fitness scene — Beckenham Place Park hosts a well-attended weekly Parkrun, while the borough's green lanes and quiet roads attract road and mountain bikers year-round.</p>
+        <a class="card-link" href="https://www.parkrun.org.uk/beckenhamplace" target="_blank" rel="noopener" style="color:var(--green-light);">Beckenham Parkrun →</a>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem;padding:2rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:var(--radius-lg);">
+      <h3 style="font-family:'Playfair Display',serif;color:var(--white);margin-bottom:1rem;font-size:1.15rem;">Leisure centres in Bromley</h3>
+      <div class="grid-4">
+        <div style="text-align:center;padding:1rem;">
+          <div style="color:var(--green-light);font-weight:600;font-size:0.9rem;">Bromley Civic Centre Pool</div>
+          <div style="color:rgba(255,255,255,0.55);font-size:0.8rem;margin-top:4px;">25m pool, gym, classes</div>
+        </div>
+        <div style="text-align:center;padding:1rem;">
+          <div style="color:var(--green-light);font-weight:600;font-size:0.9rem;">Biggin Hill Leisure Centre</div>
+          <div style="color:rgba(255,255,255,0.55);font-size:0.8rem;margin-top:4px;">Gym & fitness studio</div>
+        </div>
+        <div style="text-align:center;padding:1rem;">
+          <div style="color:var(--green-light);font-weight:600;font-size:0.9rem;">West Wickham Leisure Centre</div>
+          <div style="color:rgba(255,255,255,0.55);font-size:0.8rem;margin-top:4px;">Pool, squash, gym</div>
+        </div>
+        <div style="text-align:center;padding:1rem;">
+          <div style="color:var(--green-light);font-weight:600;font-size:0.9rem;">Penge Leisure Centre</div>
+          <div style="color:rgba(255,255,255,0.55);font-size:0.8rem;margin-top:4px;">Gym, studio & sports hall</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAVEL -->
+<section class="travel" id="travel">
+  <div class="section-inner">
+    <span class="section-label">Getting Around</span>
+    <h2 class="section-title">Central London and beyond — in minutes</h2>
+    <div class="divider"></div>
+    <p class="section-intro">Bromley's transport links are one of its biggest draws. Multiple rail lines, an Elizabeth line connection via Beckenham, and excellent road links mean you're never far from anywhere.</p>
+
+    <div class="transport-row">
+      <div class="transport-card">
+        <span class="t-icon">🚂</span>
+        <span class="t-time">15 min</span>
+        <h4>Bromley South → Victoria</h4>
+        <p>Southeastern fast service, running every 10–15 minutes during peak hours</p>
+      </div>
+      <div class="transport-card">
+        <span class="t-icon">🚇</span>
+        <span class="t-time">24 min</span>
+        <h4>Bromley South → London Bridge</h4>
+        <p>Direct Southeastern service, excellent for City and Bermondsey workers</p>
+      </div>
+      <div class="transport-card">
+        <span class="t-icon">🚄</span>
+        <span class="t-time">28 min</span>
+        <h4>Beckenham → Bond Street</h4>
+        <p>Via Elizabeth line from Beckenham Junction — direct to Canary Wharf, Paddington, Heathrow</p>
+      </div>
+      <div class="transport-card">
+        <span class="t-icon">🚗</span>
+        <span class="t-time">35 min</span>
+        <h4>Drive to M25 / Kent</h4>
+        <p>A21 gives direct access to M25 junction 4 — ideal for commuters to Kent or Surrey</p>
+      </div>
+      <div class="transport-card">
+        <span class="t-icon">✈️</span>
+        <span class="t-time">20 min</span>
+        <h4>Bromley → Gatwick</h4>
+        <p>Via A21/M25 or direct train from East Croydon — one of London's best-connected boroughs for Gatwick</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-icon">🗺️</div>
+        <h3>Key rail stations</h3>
+        <p>Bromley serves multiple stations: <strong>Bromley South</strong> and <strong>Bromley North</strong> for central services, <strong>Beckenham Junction</strong> for Elizabeth line access, <strong>Shortlands</strong>, <strong>Bickley</strong>, and <strong>Orpington</strong> for commuters in the south of the borough.</p>
+        <a class="card-link" href="https://www.nationalrail.co.uk" target="_blank" rel="noopener">Plan your journey →</a>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🚌</div>
+        <h3>Buses and local links</h3>
+        <p>TfL buses serve the northern parts of the borough extensively, connecting to Catford, Lewisham, and Croydon. The <strong>Tramlink</strong> at Beckenham also links to East Croydon for Gatwick Express and Thameslink connections.</p>
+        <a class="card-link" href="https://tfl.gov.uk/plan-a-journey" target="_blank" rel="noopener">Plan on TfL →</a>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Tip for commuters:</strong> Bromley is in London Fare Zone 4 for rail — a monthly season ticket to Zone 1 costs significantly less than comparable journeys from Zone 2 areas in South West London. If you travel 3+ days per week, a Travelcard annual season ticket to Zone 1-4 offers the best value.
+    </div>
+  </div>
+</section>
+
+<!-- TOURISM -->
+<section class="tourism" id="tourism">
+  <div class="section-inner">
+    <span class="section-label">Tourism & Attractions</span>
+    <h2 class="section-title">There's more here than you think</h2>
+    <div class="divider"></div>
+    <p class="section-intro">From UNESCO World Heritage Sites to Victorian pleasure grounds and a world-class arts venue, Bromley rewards exploration at every turn.</p>
+
+    <div class="grid-3">
+      <div class="attraction">
+        <div class="attraction-num">01</div>
+        <h3>Down House — Charles Darwin's Home</h3>
+        <p>Step inside the home where Darwin wrote <em>On the Origin of Species</em>. Down House in Downe village is managed by English Heritage and offers tours of the study, gardens, and interactive natural history exhibits. A UNESCO World Heritage Site.</p>
+        <a class="card-link" href="https://www.english-heritage.org.uk/visit/places/home-of-charles-darwin-down-house/" target="_blank" rel="noopener">Plan your visit →</a>
+      </div>
+
+      <div class="attraction">
+        <div class="attraction-num">02</div>
+        <h3>Beckenham Place Park</h3>
+        <p>A stunning 237-acre Victorian parkland with a recently restored 18th-century mansion, a natural swimming lake, golf course, and extensive walking trails. One of London's hidden green gems — and it's free to enter.</p>
+        <a class="card-link" href="https://beckenhamplace.co.uk" target="_blank" rel="noopener">Explore the park →</a>
+      </div>
+
+      <div class="attraction">
+        <div class="attraction-num">03</div>
+        <h3>Churchill Theatre Bromley</h3>
+        <p>A full-scale producing and receiving theatre right in Bromley town centre, staging West End transfers, touring shows, comedy, and local productions year-round. One of South London's premier arts venues.</p>
+        <a class="card-link" href="https://www.atgtickets.com/venues/churchill-theatre-bromley/" target="_blank" rel="noopener">See what's on →</a>
+      </div>
+
+      <div class="attraction">
+        <div class="attraction-num">04</div>
+        <h3>Crystal Palace Park</h3>
+        <p>On the Bromley/Croydon boundary, Crystal Palace Park features the original Victorian dinosaur sculptures (a true London oddity), boating lake, athletics stadium, and expansive parkland with stunning views across the city.</p>
+        <a class="card-link" href="https://www.crystalpalacepark.org.uk" target="_blank" rel="noopener">Discover the park →</a>
+      </div>
+
+      <div class="attraction">
+        <div class="attraction-num">05</div>
+        <h3>The High Elms Estate</h3>
+        <p>A 400-acre country park near Downe with ancient orchards, chalk grassland, woodland, and a walled garden. Completely free, rarely crowded, and one of the best places for a proper countryside walk within Greater London.</p>
+        <a class="card-link" href="https://www.bromley.gov.uk/high-elms-country-park" target="_blank" rel="noopener">Visit High Elms →</a>
+      </div>
+
+      <div class="attraction">
+        <div class="attraction-num">06</div>
+        <h3>Bromley Museum & Priory Gardens</h3>
+        <p>Housed in a 12th-century priory, Bromley Museum tells the borough's story from prehistoric times to the present day. The surrounding Priory Gardens are a wonderful spot for a picnic in the summer months.</p>
+        <a class="card-link" href="https://www.bromley.gov.uk/bromley-museum" target="_blank" rel="noopener">Museum info →</a>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem;padding:2rem;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:1rem;">Eating & drinking in Bromley</h3>
+      <div class="grid-3">
+        <div>
+          <h4 style="font-size:0.88rem;font-weight:600;margin-bottom:0.5rem;color:var(--charcoal);">Bromley Town Centre</h4>
+          <p style="font-size:0.83rem;color:var(--mid);">The Glades shopping centre anchors a lively high street with national chains and independent restaurants. Look out for the independent Italian, Indian, and Japanese restaurants clustered around Market Square.</p>
+        </div>
+        <div>
+          <h4 style="font-size:0.88rem;font-weight:600;margin-bottom:0.5rem;color:var(--charcoal);">Beckenham Village</h4>
+          <p style="font-size:0.83rem;color:var(--mid);">A charming high street with a strong café culture, wine bars, and independent restaurants. Less busy than Bromley and increasingly popular with young professionals and families.</p>
+        </div>
+        <div>
+          <h4 style="font-size:0.88rem;font-weight:600;margin-bottom:0.5rem;color:var(--charcoal);">Petts Wood & Chislehurst</h4>
+          <p style="font-size:0.83rem;color:var(--mid);">Both villages retain a timeless quality with excellent independent pubs, cafés, and delis. Chislehurst's Bull's Head is a local institution.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REAL ESTATE -->
+<section class="realestate" id="property">
+  <div class="section-inner">
+    <span class="section-label">Property & Real Estate</span>
+    <h2 class="section-title">What does Bromley cost to live in?</h2>
+    <div class="divider"></div>
+    <p class="section-intro">Bromley offers significantly better value than comparable zones closer to central London, with a range of property types from Victorian terrace to detached Surrey-style family homes.</p>
+
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Area</th>
+          <th>Property Type</th>
+          <th>Avg. Price (2024)</th>
+          <th>Trend</th>
+          <th>Key Appeal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Bromley Town</td>
+          <td>3-bed semi</td>
+          <td class="price">£580,000</td>
+          <td class="trend-up">↑ 3.2% YoY</td>
+          <td>Town centre access, Churchill Theatre, Glades</td>
+        </tr>
+        <tr>
+          <td>Beckenham</td>
+          <td>2-bed flat</td>
+          <td class="price">£385,000</td>
+          <td class="trend-up">↑ 4.1% YoY</td>
+          <td>Elizabeth line, village feel, Beckenham Place Park</td>
+        </tr>
+        <tr>
+          <td>Chislehurst</td>
+          <td>4-bed detached</td>
+          <td class="price">£1,100,000</td>
+          <td class="trend-up">↑ 2.8% YoY</td>
+          <td>Top schools, countryside feel, Petts Wood station</td>
+        </tr>
+        <tr>
+          <td>Orpington</td>
+          <td>3-bed semi</td>
+          <td class="price">£440,000</td>
+          <td class="trend-up">↑ 5.0% YoY</td>
+          <td>Best value in borough, excellent schools, fast trains</td>
+        </tr>
+        <tr>
+          <td>Petts Wood</td>
+          <td>3-bed terrace</td>
+          <td class="price">£530,000</td>
+          <td class="trend-up">↑ 3.7% YoY</td>
+          <td>Art Deco architecture, village vibe, family-friendly</td>
+        </tr>
+        <tr>
+          <td>Shortlands</td>
+          <td>4-bed Victorian</td>
+          <td class="price">£780,000</td>
+          <td class="trend-up">↑ 2.9% YoY</td>
+          <td>Quiet residential, excellent rail, large gardens</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:0.78rem;color:var(--muted);margin-top:0.75rem;">Source: Land Registry / Rightmove data, 2024 averages. Prices indicative and vary significantly by condition and specific location.</p>
+
+    <div class="estate-tips">
+      <div class="estate-tip">
+        <h4>Best value for families</h4>
+        <p>Orpington and St Mary Cray offer the best price-per-square-foot in the borough. Schools are excellent and you get significantly more space for your money than in Zone 2.</p>
+      </div>
+      <div class="estate-tip">
+        <h4>Best for young professionals</h4>
+        <p>Beckenham is the standout choice — walkable high street, Elizabeth line access, and a growing bar and café scene at significantly lower prices than Clapham or Battersea.</p>
+      </div>
+      <div class="estate-tip">
+        <h4>Premium family neighbourhoods</h4>
+        <p>Chislehurst, Bickley, and Sundridge Park command a premium but deliver unrivalled school catchments, green space, and a genuine sense of community.</p>
+      </div>
+      <div class="estate-tip">
+        <h4>Buyer's tip — new builds</h4>
+        <p>Several regeneration schemes are in progress around Orpington and Bromley town. New build properties offer Help to Buy eligibility and often come with longer leases and lower maintenance costs.</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:2.5rem;">
+      <strong>Useful links:</strong> Search properties on <a href="https://www.rightmove.co.uk/property-for-sale/find.html?locationIdentifier=REGION%5E274" target="_blank" rel="noopener" style="color:var(--green);">Rightmove — Bromley</a> or <a href="https://www.zoopla.co.uk/for-sale/property/bromley/" target="_blank" rel="noopener" style="color:var(--green);">Zoopla — Bromley</a>. For council tax rates and housing data, visit <a href="https://www.bromley.gov.uk/council-tax" target="_blank" rel="noopener" style="color:var(--green);">Bromley Council</a>.
+    </div>
+  </div>
+</section>
+
+<!-- USEFUL LINKS -->
+<section class="links-section" id="links">
+  <div class="section-inner">
+    <span class="section-label" style="color:var(--green);">Useful Resources</span>
+    <h2 class="section-title">Everything you need to know about Bromley</h2>
+    <div class="divider"></div>
+    <p class="section-intro">Curated links to help you research, plan, and settle into life in Bromley.</p>
+
+    <div class="links-grid">
+      <div class="link-group">
+        <h3>Council & Community</h3>
+        <ul class="link-list">
+          <li><a href="https://www.bromley.gov.uk" target="_blank" rel="noopener">Bromley Council official site</a></li>
+          <li><a href="https://www.bromley.gov.uk/bins-recycling" target="_blank" rel="noopener">Waste & recycling info</a></li>
+          <li><a href="https://www.bromley.gov.uk/health" target="_blank" rel="noopener">Health & wellbeing services</a></li>
+          <li><a href="https://www.bromley.gov.uk/libraries" target="_blank" rel="noopener">Bromley libraries</a></li>
+          <li><a href="https://www.bromley.gov.uk/planning" target="_blank" rel="noopener">Planning & development</a></li>
+        </ul>
+      </div>
+
+      <div class="link-group">
+        <h3>Schools & Education</h3>
+        <ul class="link-list">
+          <li><a href="https://www.bromley.gov.uk/schools-admissions" target="_blank" rel="noopener">School admissions — Bromley Council</a></li>
+          <li><a href="https://reports.ofsted.gov.uk" target="_blank" rel="noopener">Ofsted inspection reports</a></li>
+          <li><a href="https://www.compare-school-performance.service.gov.uk" target="_blank" rel="noopener">DfE school performance data</a></li>
+          <li><a href="https://www.11plus.co.uk" target="_blank" rel="noopener">11+ grammar school resources</a></li>
+          <li><a href="https://www.goodschoolsguide.co.uk/local-guides/london/bromley" target="_blank" rel="noopener">Good Schools Guide — Bromley</a></li>
+        </ul>
+      </div>
+
+      <div class="link-group">
+        <h3>Sport & Leisure</h3>
+        <ul class="link-list">
+          <li><a href="https://www.better.org.uk/find-a-gym/bromley" target="_blank" rel="noopener">Better — Bromley leisure centres</a></li>
+          <li><a href="https://www.bromleyfc.tv" target="_blank" rel="noopener">Bromley FC</a></li>
+          <li><a href="https://www.parkrun.org.uk/beckenhamplace" target="_blank" rel="noopener">Beckenham Place Parkrun</a></li>
+          <li><a href="https://www.bromleyswimmingclub.co.uk" target="_blank" rel="noopener">Bromley Swimming Club</a></li>
+          <li><a href="https://beckenhamplace.co.uk" target="_blank" rel="noopener">Beckenham Place Park</a></li>
+        </ul>
+      </div>
+
+      <div class="link-group">
+        <h3>Transport</h3>
+        <ul class="link-list">
+          <li><a href="https://tfl.gov.uk/plan-a-journey" target="_blank" rel="noopener">TfL Journey Planner</a></li>
+          <li><a href="https://www.nationalrail.co.uk" target="_blank" rel="noopener">National Rail — train times</a></li>
+          <li><a href="https://www.southeastern.co.uk" target="_blank" rel="noopener">Southeastern Railway</a></li>
+          <li><a href="https://tfl.gov.uk/modes/tram" target="_blank" rel="noopener">TfL Tramlink info</a></li>
+          <li><a href="https://www.theaa.com/route-planner" target="_blank" rel="noopener">AA Route Planner</a></li>
+        </ul>
+      </div>
+
+      <div class="link-group">
+        <h3>Property</h3>
+        <ul class="link-list">
+          <li><a href="https://www.rightmove.co.uk/property-for-sale/map/_in-Bromley" target="_blank" rel="noopener">Rightmove — Buy in Bromley</a></li>
+          <li><a href="https://www.zoopla.co.uk/for-sale/property/bromley/" target="_blank" rel="noopener">Zoopla — Bromley properties</a></li>
+          <li><a href="https://landregistry.data.gov.uk" target="_blank" rel="noopener">HM Land Registry price data</a></li>
+          <li><a href="https://www.bromley.gov.uk/council-tax" target="_blank" rel="noopener">Bromley council tax rates</a></li>
+          <li><a href="https://www.bromley.gov.uk/housing" target="_blank" rel="noopener">Bromley housing services</a></li>
+        </ul>
+      </div>
+
+      <div class="link-group">
+        <h3>Tourism & Attractions</h3>
+        <ul class="link-list">
+          <li><a href="https://www.english-heritage.org.uk/visit/places/home-of-charles-darwin-down-house/" target="_blank" rel="noopener">Down House (English Heritage)</a></li>
+          <li><a href="https://www.atgtickets.com/venues/churchill-theatre-bromley/" target="_blank" rel="noopener">Churchill Theatre Bromley</a></li>
+          <li><a href="https://www.bromley.gov.uk/parks-and-green-spaces" target="_blank" rel="noopener">Bromley parks & green spaces</a></li>
+          <li><a href="https://www.crystalpalacepark.org.uk" target="_blank" rel="noopener">Crystal Palace Park Trust</a></li>
+          <li><a href="https://www.visitengland.com" target="_blank" rel="noopener">VisitEngland — day trips near Bromley</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="max-width:700px;margin:0 auto;">
+    <div style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--white);margin-bottom:0.75rem;">Bromley — London's Garden Borough</div>
+    <p>This guide has been created to help residents, families, and visitors discover the very best of the London Borough of Bromley. All links point to official sources and are correct as of 2024.</p>
+    <p style="margin-top:1rem;">For official borough information, visit <a href="https://www.bromley.gov.uk" target="_blank" rel="noopener">bromley.gov.uk</a>. For travel, visit <a href="https://tfl.gov.uk" target="_blank" rel="noopener">tfl.gov.uk</a>.</p>
+    <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.15);font-size:0.75rem;color:rgba(255,255,255,0.4);">
+      Information compiled for educational and informational purposes. Property prices are approximate averages and should not be taken as financial advice. Always verify school admissions criteria directly with the school.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
